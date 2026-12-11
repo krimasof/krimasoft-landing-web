@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krimasoft | Consultoría y Software a Medida — Catálogos Web sin Mensualidades</title>
+  <meta name="description" content="Tu Catálogo Web con Carrito a WhatsApp. Sin mensualidades, 100% tuyo en Google Drive. Además, desarrollo de software a medida, inventarios y automatización operativa." />
+  
+  <!-- Fuente Inter y Plus Jakarta Sans para titulares con carácter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Iconos Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            krimasoft: {
+              dark: '#1A1025',       /* Ciruela Oscuro / Berenjena (Base 60%) */
+              card: '#2B1C3D',       /* Malva Pizarra (Tarjetas y contenedores) */
+              cardHover: '#36234D',  /* Malva Hover */
+              lime: '#D9F94C',       /* Lima Citrón (Acento 10%) */
+              limeHover: '#c8ec2f',  /* Lima Hover */
+              muted: '#C4B8D4',      /* Texto secundario legible sobre oscuro */
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            'lime-glow': '0 10px 30px -5px rgba(217, 249, 76, 0.25)',
+            'phone': '0 25px 60px -15px rgba(0, 0, 0, 0.65)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #1A1025;
+      color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    /* Patrón sutil de cuadrícula tecnológica en el fondo */
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(217, 249, 76, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Scrollbar personalizada dentro de los mockups de celular */
+    .phone-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .phone-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: rgba(150, 150, 150, 0.35);
+      border-radius: 9999px;
+    }
+
+    /* Animación suave para elementos flotantes */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .mobile-rail {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mobile-rail::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-krimasoft-lime selection:text-krimasoft-dark">
+
+  <!-- ==================== NAVBAR FIJO ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-krimasoft-dark/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Logo e isotipo de Krimasoft -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-krimasoft-card border border-krimasoft-lime/30 flex items-center justify-center shadow-md group-hover:border-krimasoft-lime transition-colors">
+            <img src="krimasoft-isotipo-transparente%20(1).svg" alt="Isotipo Krimasoft" class="w-5 h-5 sm:w-6 sm:h-6" />
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white leading-none">
+              Krima<span class="text-krimasoft-lime">soft</span>
+            </span>
+            <span class="hidden sm:inline text-[11px] font-medium text-krimasoft-muted tracking-wide mt-0.5">
+              Consultoría y Software a Medida
+            </span>
+          </div>
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-krimasoft-muted">
+          <a href="#catalogo-estrella" class="hover:text-krimasoft-lime transition-colors">Catálogos Web</a>
+          <a href="#vitrina-rubros" class="hover:text-krimasoft-lime transition-colors">Demos por Rubro</a>
+          <a href="#beneficios" class="hover:text-krimasoft-lime transition-colors">Ventajas</a>
+          <a href="#planes" class="hover:text-krimasoft-lime transition-colors">Planes</a>
+          <a href="#soluciones-medida" class="hover:text-krimasoft-lime transition-colors">Soluciones a Medida</a>
+          <a href="#como-funciona" class="hover:text-krimasoft-lime transition-colors">Cómo Funciona</a>
+        </nav>
+
+        <!-- Botón CTA y Menú Móvil -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="#contacto" class="inline-flex items-center gap-1.5 sm:gap-2 bg-krimasoft-lime hover:bg-krimasoft-limeHover text-krimasoft-dark font-bold text-xs sm:text-sm px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl shadow-lime-glow transition-all transform hover:-translate-y-0.5">
+            <span class="sm:hidden">Demo</span>
+            <span class="hidden sm:inline">Solicitar Demo</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="lg:hidden p-2 sm:p-2.5 rounded-lg sm:rounded-xl bg-krimasoft-card text-white hover:text-krimasoft-lime border border-white/10">
+            <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-krimasoft-card border-b border-white/10 px-4 pt-3 pb-6 space-y-2">
+      <a href="#catalogo-estrella" class="mobile-link block px-4 py-2.5 rounded-xl text-white hover:bg-white/5 font-medium">Catálogos Web</a>
+      <a href="#vitrina-rubros" class="mobile-link block px-4 py-2.5 rounded-xl text-white hover:bg-white/5 font-medium">Demos por Rubro</a>
+      <a href="#beneficios" class="mobile-link block px-4 py-2.5 rounded-xl text-white hover:bg-white/5 font-medium">Ventajas</a>
+      <a href="#planes" class="mobile-link block px-4 py-2.5 rounded-xl text-white hover:bg-white/5 font-medium">Planes y Precios</a>
+      <a href="#soluciones-medida" class="mobile-link block px-4 py-2.5 rounded-xl text-white hover:bg-white/5 font-medium">Soluciones a Medida</a>
+      <a href="#como-funciona" class="mobile-link block px-4 py-2.5 rounded-xl text-white hover:bg-white/5 font-medium">Cómo Funciona</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="catalogo-estrella" class="relative pt-24 pb-10 sm:pt-28 sm:pb-16 lg:pt-36 lg:pb-28 bg-grid-pattern overflow-hidden">
+    <!-- Resplandores ambientales -->
+    <div class="absolute top-24 left-1/4 w-96 h-96 bg-krimasoft-lime/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 right-10 w-80 h-80 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+        
+        <!-- Columna Izquierda: Propuesta de Valor Directa -->
+        <div class="lg:col-span-7 space-y-4 sm:space-y-6 text-center lg:text-left">
+          <!--<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-krimasoft-card border border-krimasoft-lime/30 text-krimasoft-lime text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-krimasoft-lime animate-ping"></span>
+            Servicio Estrella para Comercios y Tiendas
+          </div> -->
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] text-white leading-[1.12] tracking-tight">
+            Tu Catálogo Web con <span class="text-krimasoft-lime">Carrito a WhatsApp.</span><br class="hidden sm:inline" />
+            Sin mensualidades y <span class="underline decoration-krimasoft-lime/60 decoration-4 underline-offset-4">100% tuyo.</span>
+          </h1>
+
+          <p class="text-sm sm:text-lg text-krimasoft-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Deja de perder horas enviando 20 fotos sueltas y repitiendo precios por chat. Tus clientes entran a un solo enlace con los colores de tu marca, eligen lo que les gusta y te envían el pedido <strong class="text-white">armado y sumado directo a tu WhatsApp</strong>. Todo alojado en tu propio Google Drive.
+          </p>
+
+          <!-- Pilares rápidos en píldoras -->
+          <div class="flex flex-wrap justify-center lg:justify-start gap-2 sm:gap-3 pt-1">
+            <span class="inline-flex shrink-0 items-center gap-1.5 bg-krimasoft-card/90 border border-white/10 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-sm font-medium text-white">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-krimasoft-lime"></i>
+              <span class="sm:hidden">Sin mensualidad</span>
+              <span class="hidden sm:inline">Pago único ($0 arriendo mensual)</span>
+            </span>
+            <span class="inline-flex shrink-0 items-center gap-1.5 bg-krimasoft-card/90 border border-white/10 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-sm font-medium text-white">
+              <i data-lucide="hard-drive" class="w-4 h-4 text-krimasoft-lime"></i>
+              <span class="sm:hidden">En tu Google Drive</span>
+              <span class="hidden sm:inline">Alojado en tu Google Drive</span>
+            </span>
+            <span class="inline-flex shrink-0 items-center gap-1.5 bg-krimasoft-card/90 border border-white/10 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-sm font-medium text-white">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-krimasoft-lime"></i>
+              <span class="sm:hidden">Edita precios fácil</span>
+              <span class="hidden sm:inline">Cambias precios en segundos</span>
+            </span>
+          </div>
+
+          <!-- Botones de Acción -->
+          <div class="grid grid-cols-2 sm:flex items-center justify-center lg:justify-start gap-2 sm:gap-4 pt-2 sm:pt-3">
+            <a href="#vitrina-rubros" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-krimasoft-lime hover:bg-krimasoft-limeHover text-krimasoft-dark font-extrabold text-xs sm:text-base px-3 sm:px-7 py-3 sm:py-4 rounded-xl sm:rounded-2xl shadow-lime-glow transition-all transform hover:-translate-y-0.5">
+              <i data-lucide="smartphone" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              <span class="sm:hidden">Ver demo</span>
+              <span class="hidden sm:inline">Probar Demos por Tipo de Negocio</span>
+            </a>
+            <a href="#contacto" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-krimasoft-card hover:bg-krimasoft-cardHover text-white font-semibold text-xs sm:text-base px-3 sm:px-7 py-3 sm:py-4 rounded-xl sm:rounded-2xl border border-white/15 transition-all">
+              <span class="sm:hidden">Cotizar</span>
+              <span class="hidden sm:inline">Cotizar Mi Catálogo</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Mockup Interactivo del Flujo Carrito -> WhatsApp -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-[340px]">
+            
+            <!-- Etiqueta flotante superior -->
+            <div class="animate-float hidden sm:flex items-center gap-2.5 bg-white text-krimasoft-dark px-4 py-2.5 rounded-2xl shadow-xl absolute -left-10 top-10 z-20 border border-black/5">
+              <div class="w-8 h-8 rounded-full bg-green-500/15 text-green-600 flex items-center justify-center">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Pedido recibido</p>
+                <p class="text-xs font-extrabold text-gray-900">Listo y sumado en WhatsApp</p>
+              </div>
+            </div>
+
+            <!-- Marco del Celular -->
+            <div class="bg-[#120B1A] rounded-[2.6rem] p-3 border-[3px] border-white/15 shadow-phone relative">
+              <!-- Notch -->
+              <div class="w-28 h-5 bg-[#120B1A] rounded-b-2xl mx-auto absolute top-3 left-1/2 -translate-x-1/2 z-20"></div>
+              
+              <!-- Pantalla interna del teléfono -->
+              <div class="bg-gray-50 text-gray-900 rounded-[2rem] overflow-hidden flex flex-col h-[540px]">
+                
+                <!-- Header de tienda demo en Hero -->
+                <div class="bg-[#1A1025] text-white pt-8 pb-4 px-4 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-krimasoft-lime text-krimasoft-dark font-extrabold flex items-center justify-center text-sm">
+                      V
+                    </div>
+                    <div>
+                      <p class="font-bold text-sm leading-tight">Vitrina Demo</p>
+                      <p class="text-[10px] text-krimasoft-lime">● Abierto • Envío a WhatsApp</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] bg-white/10 px-2.5 py-1 rounded-full font-medium">24/7</span>
+                </div>
+
+                <!-- Contenido simulado: Productos + Mensaje de WhatsApp en vivo -->
+                <div class="p-3.5 space-y-3 flex-1 overflow-y-auto phone-scroll">
+                  <p class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">1. El cliente selecciona:</p>
+                  
+                  <!-- Mini tarjeta producto 1 -->
+                  <div class="bg-white p-2.5 rounded-xl border border-gray-200/80 shadow-sm flex items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=160&q=80" alt="Tenis Urbanos" class="w-14 h-14 rounded-lg object-cover bg-gray-100" onerror="this.src='https://placehold.co/160x160/1A1025/D9F94C?text=Tenis'">
+                    <div class="flex-1 min-w-0">
+                      <p class="text-xs font-bold text-gray-900 truncate">Tenis Runner Air Pro</p>
+                      <p class="text-[11px] text-gray-500">Talla 40 • Disponible</p>
+                      <p class="text-xs font-extrabold text-[#1A1025] mt-0.5">$145.000</p>
+                    </div>
+                    <span class="bg-green-100 text-green-700 text-[11px] font-bold px-2 py-1 rounded-lg">x1 ✓</span>
+                  </div>
+
+                  <!-- Mini tarjeta producto 2 -->
+                  <div class="bg-white p-2.5 rounded-xl border border-gray-200/80 shadow-sm flex items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=160&q=80" alt="Perfume" class="w-14 h-14 rounded-lg object-cover bg-gray-100" onerror="this.src='https://placehold.co/160x160/1A1025/D9F94C?text=Esencia'">
+                    <div class="flex-1 min-w-0">
+                      <p class="text-xs font-bold text-gray-900 truncate">Fragancia Noir 100ml</p>
+                      <p class="text-[11px] text-gray-500">Original • Disponible</p>
+                      <p class="text-xs font-extrabold text-[#1A1025] mt-0.5">$85.000</p>
+                    </div>
+                    <span class="bg-green-100 text-green-700 text-[11px] font-bold px-2 py-1 rounded-lg">x1 ✓</span>
+                  </div>
+
+                  <p class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider pt-1">2. Así te llega a WhatsApp:</p>
+
+                  <!-- Burbuja real de WhatsApp -->
+                  <div class="bg-[#DCF8C6] border border-green-300/60 p-3 rounded-2xl rounded-tr-none shadow-sm text-[11px] text-gray-800 space-y-1">
+                    <p class="font-bold text-green-950">👋 ¡Hola! Quiero hacer este pedido:</p>
+                    <p>• 1x Tenis Runner Air Pro ($145.000)</p>
+                    <p>• 1x Fragancia Noir 100ml ($85.000)</p>
+                    <div class="border-t border-green-400/40 pt-1 mt-1 flex justify-between font-extrabold text-green-950">
+                      <span>TOTAL:</span>
+                      <span>$230.000 COP</span>
+                    </div>
+                    <p class="text-[9px] text-right text-green-700">17:40 ✓✓</p>
+                  </div>
+                </div>
+
+                <!-- Botón inferior del mockup -->
+                <div class="p-3 bg-white border-t border-gray-200">
+                  <a href="#vitrina-rubros" class="w-full py-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    Probar el carrito interactivo abajo
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Badge flotante inferior -->
+            <div class="hidden sm:flex items-center gap-2 bg-krimasoft-lime text-krimasoft-dark px-4 py-2 rounded-xl shadow-lg font-extrabold text-xs absolute -right-6 bottom-12 z-20">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              $0 Mensualidades
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN ESTRELLA: VITRINA INTERACTIVA POR RUBROS ==================== -->
+  <section id="vitrina-rubros" class="py-10 sm:py-16 lg:py-28 bg-[#140C1D] border-y border-white/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Encabezado de sección -->
+      <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-3 sm:space-y-4">
+        <span class="inline-block px-3.5 py-1.5 rounded-full bg-krimasoft-lime/15 text-krimasoft-lime font-bold text-xs uppercase tracking-wider">
+          Vitrina Interactiva en Vivo
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-white">
+          Así se vería el catálogo de <span class="text-krimasoft-lime">tu negocio</span>
+        </h2>
+        <p class="text-krimasoft-muted text-sm sm:text-lg">
+          Selecciona un tipo de negocio para ver cómo personalizamos los colores, el logo y los productos. <strong class="text-white">¡Haz clic en "+ Agregar" dentro del celular</strong> y mira cómo se arma el mensaje de WhatsApp al instante.
+        </p>
+      </div>
+
+      <!-- Pestañas de Selección de Negocio (Rubros) -->
+      <label for="rubro-select" class="sr-only">Selecciona el tipo de negocio</label>
+      <select id="rubro-select" class="md:hidden w-full max-w-sm mx-auto mb-4 px-4 py-3 rounded-xl bg-krimasoft-card text-white border border-white/10 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-krimasoft-lime">
+        <option value="calzado">Calzado y Tenis</option>
+        <option value="ropa">Ropa y Moda</option>
+        <option value="perfumeria">Perfumería y Cosmética</option>
+        <option value="accesorios">Accesorios y Relojes</option>
+        <option value="comida">Comida / Distribuidora</option>
+      </select>
+      <div id="rubro-tabs" class="hidden md:flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12" role="tablist">
+        <button type="button" data-rubro="calzado" class="rubro-tab active flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm transition-all bg-krimasoft-lime text-krimasoft-dark shadow-lime-glow">
+          <i data-lucide="footprints" class="w-4 h-4"></i>
+          <span>Calzado y Tenis</span>
+        </button>
+        <button type="button" data-rubro="ropa" class="rubro-tab flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm transition-all bg-krimasoft-card text-white hover:bg-krimasoft-cardHover border border-white/10">
+          <i data-lucide="shirt" class="w-4 h-4"></i>
+          <span>Ropa y Moda</span>
+        </button>
+        <button type="button" data-rubro="perfumeria" class="rubro-tab flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm transition-all bg-krimasoft-card text-white hover:bg-krimasoft-cardHover border border-white/10">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Perfumería y Cosmética</span>
+        </button>
+        <button type="button" data-rubro="accesorios" class="rubro-tab flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm transition-all bg-krimasoft-card text-white hover:bg-krimasoft-cardHover border border-white/10">
+          <i data-lucide="watch" class="w-4 h-4"></i>
+          <span>Accesorios y Relojes</span>
+        </button>
+        <button type="button" data-rubro="comida" class="rubro-tab flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm transition-all bg-krimasoft-card text-white hover:bg-krimasoft-cardHover border border-white/10">
+          <i data-lucide="utensils" class="w-4 h-4"></i>
+          <span>Comida / Distribuidora</span>
+        </button>
+      </div>
+
+      <!-- Contenedor Principal de Simulación (Mockup Celular + Vista Previa Escritorio & WhatsApp Live) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-10 items-start bg-krimasoft-card/60 border border-white/10 rounded-3xl p-3 sm:p-8 lg:p-10 shadow-2xl">
+        
+        <!-- Columna 1 (5 cols): Mockup Móvil Interactivo del Catálogo Seleccionado -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full max-w-[350px] bg-[#0F0A14] rounded-[2.2rem] sm:rounded-[2.6rem] p-2.5 sm:p-3 border-[3px] border-white/15 shadow-phone relative">
+            <div class="w-28 h-5 bg-[#0F0A14] rounded-b-2xl mx-auto absolute top-3 left-1/2 -translate-x-1/2 z-20"></div>
+            
+            <!-- Pantalla de la App Catálogo -->
+            <div class="bg-white text-gray-900 rounded-[1.8rem] sm:rounded-[2rem] overflow-hidden flex flex-col h-[500px] sm:h-[590px]">
+              
+              <!-- Banner / Cabecera dinámica de la tienda -->
+              <div id="demo-store-header" class="pt-8 pb-4 px-4 text-white transition-colors duration-300" style="background-color: #111827;">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div id="demo-store-logo" class="w-9 h-9 rounded-xl font-extrabold flex items-center justify-center text-base shadow-sm" style="background-color: #F97316; color: #FFFFFF;">
+                      S
+                    </div>
+                    <div>
+                      <h3 id="demo-store-name" class="font-bold text-sm leading-tight">StrideLab Calzado</h3>
+                      <p id="demo-store-tagline" class="text-[11px] opacity-85">Envíos a todo el país • Pago contraentrega</p>
+                    </div>
+                  </div>
+                  <div class="bg-white/15 backdrop-blur-sm px-2.5 py-1 rounded-lg text-[10px] font-bold">
+                    Catálogo
+                  </div>
+                </div>
+
+                <!-- Barra de búsqueda simulada -->
+                <div class="mt-3 bg-white/15 rounded-xl px-3 py-1.5 flex items-center gap-2 text-xs text-white/80">
+                  <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                  <span id="demo-search-placeholder">Buscar tenis, botas, tallas...</span>
+                </div>
+              </div>
+
+              <!-- Categorías rápidas -->
+              <div id="demo-categories" class="px-3.5 py-2.5 bg-gray-50 border-b border-gray-200 flex gap-1.5 overflow-x-auto text-[11px] font-semibold">
+                <!-- Se llena vía JS -->
+              </div>
+
+              <!-- Lista de Productos Interactivos -->
+              <div id="demo-products-grid" class="p-3.5 grid grid-cols-2 gap-2.5 flex-1 overflow-y-auto phone-scroll bg-gray-100/70">
+                <!-- Tarjetas de producto renderizadas dinámicamente -->
+              </div>
+
+              <!-- Barra Inferior Flotante del Carrito -->
+              <div class="p-3 bg-white border-t border-gray-200 shadow-inner">
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <span class="text-gray-500 font-medium">Items en carrito: <strong id="cart-count" class="text-gray-900">0</strong></span>
+                  <span class="font-extrabold text-sm text-gray-900" id="cart-total">$0</span>
+                </div>
+                <button id="btn-simulate-send" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-all active:scale-95">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                  <span>Ver Pedido en WhatsApp</span>
+                </button>
+              </div>
+
+            </div>
+          </div>
+          <p class="text-xs text-krimasoft-muted mt-3 flex items-center gap-1.5">
+            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-krimasoft-lime"></i>
+            Interactúa con los productos dentro de la pantalla
+          </p>
+        </div>
+
+        <!-- Columna 2 (7 cols): Vista Escritorio / Detalles de Personalización + Mensaje WhatsApp en Vivo -->
+        <div class="lg:col-span-7 space-y-3 sm:space-y-6">
+          
+          <!-- Ficha descriptiva del rubro seleccionado -->
+          <div class="bg-krimasoft-dark/80 border border-white/10 rounded-2xl p-4 sm:p-6 space-y-3 sm:space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span id="rubro-badge" class="text-xs font-bold uppercase tracking-wider text-krimasoft-lime">Ejemplo Real • Sector Calzado</span>
+                <h3 id="rubro-title" class="font-display font-extrabold text-2xl text-white mt-0.5">Tienda de Calzado y Tenis</h3>
+              </div>
+              <!-- Muestra de paleta personalizada del cliente -->
+              <div class="flex items-center gap-2 bg-krimasoft-card px-3 py-2 rounded-xl border border-white/10">
+                <span class="text-[11px] text-krimasoft-muted font-medium">Colores de marca:</span>
+                <span id="swatch-1" class="w-5 h-5 rounded-full border border-white/30" style="background-color: #111827;"></span>
+                <span id="swatch-2" class="w-5 h-5 rounded-full border border-white/30" style="background-color: #F97316;"></span>
+              </div>
+            </div>
+
+            <p id="rubro-desc" class="text-sm sm:text-base text-krimasoft-muted leading-relaxed">
+              Ideal para zapaterías y distribuidores de tenis. Tus clientes ven fotos claras de cada referencia, verifican tallas disponibles al instante y evitan preguntar "precio y talla" por cada foto.
+            </p>
+
+            <!-- Vista previa visual estilo Escritorio / Tablet del mismo catálogo -->
+            <div class="hidden sm:block rounded-xl overflow-hidden border border-white/10 bg-[#0F0A14]">
+              <div class="bg-white/5 px-3.5 py-2 flex items-center justify-between border-b border-white/10">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-400/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-green-400/80"></span>
+                  <span id="demo-url-bar" class="ml-2 text-[11px] text-krimasoft-muted font-mono bg-black/30 px-2.5 py-0.5 rounded">catalogo.tutienda.com</span>
+                </div>
+                <span class="text-[10px] text-krimasoft-lime font-semibold">100% Adaptable a PC y Celular</span>
+              </div>
+              <div class="p-4 grid grid-cols-3 gap-3 bg-gray-900/60" id="desktop-mini-preview">
+                <!-- Miniatura de cómo se ve en computador -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulador de Mensaje Generado para WhatsApp en Tiempo Real -->
+          <div class="bg-krimasoft-dark/90 border border-krimasoft-lime/30 rounded-2xl p-4 sm:p-6">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-[#25D366]/20 text-[#25D366] flex items-center justify-center">
+                  <i data-lucide="message-square-text" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm text-white">Vista previa del mensaje que recibes en tu WhatsApp</h4>
+                  <p class="text-xs text-krimasoft-muted">Se actualiza automáticamente cuando agregas productos en el teléfono</p>
+                </div>
+              </div>
+              <button id="btn-clear-cart" type="button" class="text-xs text-krimasoft-muted hover:text-white underline">
+                Vaciar prueba
+              </button>
+            </div>
+
+            <!-- Caja tipo chat de WhatsApp -->
+            <div class="bg-[#0B141A] border border-white/10 rounded-xl p-4 font-mono text-xs sm:text-sm text-gray-200 whitespace-pre-line leading-relaxed" id="whatsapp-live-preview">
+              <!-- Se llena dinámicamente -->
+            </div>
+
+            <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-white/10">
+              <p class="text-xs text-krimasoft-muted">
+                ¿Te gusta cómo funciona? Creamos uno igual con el logo y productos de tu tienda.
+              </p>
+              <a href="#contacto" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-krimasoft-lime hover:bg-krimasoft-limeHover text-krimasoft-dark font-bold text-xs px-4 py-2.5 rounded-xl transition-colors whitespace-nowrap">
+                Quiero este catálogo para mi negocio
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Mini Galería Rápida de Otros Rubros Posibles -->
+      <div class="mt-6 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-krimasoft-card/50 border border-white/10 rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-krimasoft-lime/15 text-krimasoft-lime flex items-center justify-center shrink-0">
+            <i data-lucide="wrench" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="font-bold text-sm text-white">Ferreterías</p>
+            <p class="text-xs text-krimasoft-muted">Pedidos por mayor y unidad</p>
+          </div>
+        </div>
+        <div class="bg-krimasoft-card/50 border border-white/10 rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-krimasoft-lime/15 text-krimasoft-lime flex items-center justify-center shrink-0">
+            <i data-lucide="pill" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="font-bold text-sm text-white">Droguerías y Naturistas</p>
+            <p class="text-xs text-krimasoft-muted">Domicilios rápidos</p>
+          </div>
+        </div>
+        <div class="bg-krimasoft-card/50 border border-white/10 rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-krimasoft-lime/15 text-krimasoft-lime flex items-center justify-center shrink-0">
+            <i data-lucide="gift" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="font-bold text-sm text-white">Regalos y Detalles</p>
+            <p class="text-xs text-krimasoft-muted">Anchetas y fechas clave</p>
+          </div>
+        </div>
+        <div class="bg-krimasoft-card/50 border border-white/10 rounded-2xl p-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-krimasoft-lime/15 text-krimasoft-lime flex items-center justify-center shrink-0">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="font-bold text-sm text-white">Tecnología y Celulares</p>
+            <p class="text-xs text-krimasoft-muted">Accesorios y repuestos</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== BENEFICIOS DIFERENCIALES ==================== -->
+  <section id="beneficios" class="py-10 sm:py-16 lg:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-14 gap-4 sm:gap-6">
+        <div class="max-w-2xl space-y-3">
+          <span class="text-krimasoft-lime font-bold text-xs uppercase tracking-widest">Por qué elegirnos</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">
+            Vende con orden y sin pagar <span class="text-krimasoft-lime">arriendos digitales eternos</span>
+          </h2>
+        </div>
+        <p class="text-krimasoft-muted max-w-md text-sm sm:text-base">
+          Diseñamos el catálogo pensando en la realidad de los comercios: rápido de usar, fácil de actualizar desde tu celular o PC y 100% de tu propiedad.
+        </p>
+      </div>
+
+      <div class="md:hidden flex items-center justify-between gap-3 mb-3">
+        <p class="text-xs text-krimasoft-muted">Desliza para descubrir los beneficios</p>
+        <button id="benefits-autoplay-toggle" type="button" aria-controls="benefits-carousel" aria-label="Pausar avance automático" aria-pressed="false" class="shrink-0 text-xs font-semibold text-krimasoft-lime underline underline-offset-2">
+          Pausar
+        </button>
+      </div>
+      <div id="benefits-carousel" class="mobile-rail flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-3 md:mx-0 md:px-0 md:pb-0 md:overflow-visible" role="region" aria-label="Beneficios; desliza para recorrer" tabindex="0">
+        
+        <!-- Beneficio 1 -->
+        <div class="min-w-[84%] snap-start bg-krimasoft-card hover:bg-krimasoft-cardHover border border-white/10 rounded-3xl p-5 sm:p-7 md:min-w-0 transition-all group">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-krimasoft-lime text-krimasoft-dark flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-110 transition-transform">
+            <i data-lucide="badge-dollar-sign" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-white mb-2 sm:mb-3">Pago Único, Cero Mensualidades</h3>
+          <p class="text-sm text-krimasoft-muted leading-relaxed">
+            Olvídate de cuotas mensuales en dólares o comisiones por cada venta que cierras. Inviertes una sola vez y tu vitrina queda funcionando 24/7.
+          </p>
+        </div>
+
+        <!-- Beneficio 2 -->
+        <div class="min-w-[84%] snap-start bg-krimasoft-card hover:bg-krimasoft-cardHover border border-white/10 rounded-3xl p-5 sm:p-7 md:min-w-0 transition-all group">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-krimasoft-lime text-krimasoft-dark flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-110 transition-transform">
+            <i data-lucide="folder-lock" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-white mb-2 sm:mb-3">100% Dueño de tus Datos</h3>
+          <p class="text-sm text-krimasoft-muted leading-relaxed">
+            Todo queda alojado directamente en tu propia cuenta de Google Drive. Tus fotos, tus precios y tus clientes te pertenecen exclusivamente a ti.
+          </p>
+        </div>
+
+        <!-- Beneficio 3 -->
+        <div class="min-w-[84%] snap-start bg-krimasoft-card hover:bg-krimasoft-cardHover border border-white/10 rounded-3xl p-5 sm:p-7 md:min-w-0 transition-all group">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-krimasoft-lime text-krimasoft-dark flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-110 transition-transform">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-white mb-2 sm:mb-3">Gestión en Segundos</h3>
+          <p class="text-sm text-krimasoft-muted leading-relaxed">
+            ¿Subió un precio o se agotó una talla? Lo cambias en segundos desde una hoja súper sencilla sin depender de programadores ni rehacer archivos PDF.
+          </p>
+        </div>
+
+        <!-- Beneficio 4 -->
+        <div class="min-w-[84%] snap-start bg-krimasoft-card hover:bg-krimasoft-cardHover border border-krimasoft-lime/30 rounded-3xl p-5 sm:p-7 md:min-w-0 transition-all group relative overflow-hidden">
+          <span class="absolute top-4 right-4 bg-krimasoft-lime/20 text-krimasoft-lime text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Módulo Pro</span>
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-krimasoft-lime text-krimasoft-dark flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-110 transition-transform">
+            <i data-lucide="users" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-white mb-2 sm:mb-3">Base de Clientes para Fidelizar</h3>
+          <p class="text-sm text-krimasoft-muted leading-relaxed">
+            Guarda automáticamente el nombre, WhatsApp y producto de interés de quienes cotizan o compran para volver a venderles en promociones o fechas especiales.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PLANES DE CATÁLOGO WEB ==================== -->
+  <section id="planes" class="py-10 sm:py-16 lg:py-28 bg-[#140C1D] border-y border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-14 space-y-3">
+        <span class="text-krimasoft-lime font-bold text-xs uppercase tracking-widest">Inversión Transparente</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">
+          Elige el plan ideal para tu tienda
+        </h2>
+        <p class="text-krimasoft-muted text-sm sm:text-base">
+          Sin costos ocultos ni contratos de permanencia. Pagas una sola vez y recibes tu catálogo listo para compartir en Instagram, Facebook, TikTok y WhatsApp.
+        </p>
+      </div>
+
+      <div class="md:hidden flex items-center justify-between gap-3 mb-3">
+        <p class="text-xs text-krimasoft-muted">Desliza para comparar los planes</p>
+        <button id="plans-autoplay-toggle" type="button" aria-controls="plans-carousel" aria-label="Pausar avance automático de los planes" aria-pressed="false" class="shrink-0 text-xs font-semibold text-krimasoft-lime underline underline-offset-2">
+          Pausar
+        </button>
+      </div>
+      <div id="plans-carousel" class="mobile-rail flex md:grid md:grid-cols-3 gap-4 md:gap-5 lg:gap-8 items-stretch overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-4 md:mx-0 md:px-0 md:pb-0 md:overflow-visible" role="region" aria-label="Planes; desliza para comparar" tabindex="0">
+        
+        <!-- PLAN BASE: CATÁLOGO EXPRESS -->
+        <div class="min-w-[88%] snap-start bg-krimasoft-card border border-white/15 rounded-3xl p-5 sm:p-6 lg:p-8 md:min-w-0 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-white/10 text-white text-xs font-bold uppercase tracking-wider">Plan Base</span>
+              <span class="text-xs font-semibold text-krimasoft-lime">Pago Único</span>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl lg:text-3xl text-white">Catálogo Express</h3>
+            <p class="text-sm text-krimasoft-muted mt-2">
+              Todo lo que necesitas para dejar de mandar fotos sueltas y empezar a recibir pedidos armados por WhatsApp.
+            </p>
+
+            <div class="my-6 pb-6 border-b border-white/10">
+              <div class="flex items-baseline gap-2">
+                <span class="font-display font-extrabold text-2xl lg:text-3xl text-white">Inversión Única</span>
+              </div>
+              <p class="text-xs text-krimasoft-lime font-semibold mt-1">✓ $0 mensualidades • $0 comisiones por venta</p>
+            </div>
+
+            <ul class="space-y-3 text-sm text-gray-200 mb-6 sm:mb-8">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-5 h-5 text-krimasoft-lime shrink-0 mt-0.5"></i>
+                <span><strong>Diseño con tu identidad:</strong> tu logo, tus colores y estilo visual de marca.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-5 h-5 text-krimasoft-lime shrink-0 mt-0.5"></i>
+                <span><strong>Carrito inteligente a WhatsApp:</strong> pedido detallado, sumado y listo para cobrar.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-5 h-5 text-krimasoft-lime shrink-0 mt-0.5"></i>
+                <span><strong>Panel de control fácil:</strong> edita precios, fotos, descripciones y disponibilidad en segundos.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-5 h-5 text-krimasoft-lime shrink-0 mt-0.5"></i>
+                <span><strong>Carga inicial incluida</strong> (hasta 40 productos) + video tutorial de 3 minutos.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-5 h-5 text-krimasoft-lime shrink-0 mt-0.5"></i>
+                <span><strong>Infraestructura 100% tuya:</strong> alojado en tu propio Google Drive.</span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="selectPlanAndScroll('Plan Base: Catálogo Express')" class="w-full py-4 px-6 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition-all border border-white/15">
+            Cotizar Plan Express
+          </button>
+        </div>
+
+        <!-- PLAN PRO: CATÁLOGO + FIDELIZACIÓN -->
+        <div class="min-w-[88%] snap-start bg-krimasoft-card border-2 border-krimasoft-lime rounded-3xl p-5 sm:p-6 lg:p-8 md:min-w-0 flex flex-col justify-between relative shadow-lime-glow">
+          <div class="absolute -top-3.5 right-8 bg-krimasoft-lime text-krimasoft-dark font-extrabold text-xs px-4 py-1 rounded-full uppercase tracking-wider shadow-md">
+            Más Recomendado
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-krimasoft-lime/20 text-krimasoft-lime text-xs font-bold uppercase tracking-wider">Plan Pro</span>
+              <span class="text-xs font-semibold text-krimasoft-lime">Pago Único</span>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl lg:text-3xl text-white">Catálogo + Fidelización</h3>
+            <p class="text-sm text-krimasoft-muted mt-2">
+              Convierte cada visita y cotización en una base de datos de clientes lista para reactivar ventas en fechas especiales.
+            </p>
+
+            <div class="my-6 pb-6 border-b border-white/10">
+              <div class="flex items-baseline gap-2">
+                <span class="font-display font-extrabold text-2xl lg:text-3xl text-krimasoft-lime">Inversión Única</span>
+              </div>
+              <p class="text-xs text-white font-semibold mt-1">✓ $0 mensualidades • Base de clientes incluida</p>
+            </div>
+
+            <ul class="space-y-3 text-sm text-gray-200 mb-6 sm:mb-8">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-krimasoft-lime shrink-0 mt-0.5"></i>
+                <span><strong>Todo lo incluido en el Plan Express</strong> (catálogo personalizado, carrito a WhatsApp y alojamiento en tu Drive).</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="star" class="w-5 h-5 text-krimasoft-lime shrink-0 mt-0.5"></i>
+                <span><strong>Registro automático de clientes:</strong> guarda nombre, teléfono y productos cotizados o comprados en tu Google Drive.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="star" class="w-5 h-5 text-krimasoft-lime shrink-0 mt-0.5"></i>
+                <span><strong>Historial de pedidos:</strong> identifica qué referencias te cotizan más para comprar inventario con criterio.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="star" class="w-5 h-5 text-krimasoft-lime shrink-0 mt-0.5"></i>
+                <span><strong>Listo para campañas:</strong> exporta tu lista en un clic para enviar promociones por WhatsApp en Día de la Madre, Navidad o saldos.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-5 h-5 text-krimasoft-lime shrink-0 mt-0.5"></i>
+                <span><strong>Carga inicial ampliada</strong> (hasta 60 productos) + soporte prioritario de lanzamiento.</span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="selectPlanAndScroll('Plan Pro: Catálogo + Fidelización')" class="w-full py-4 px-6 rounded-2xl bg-krimasoft-lime hover:bg-krimasoft-limeHover text-krimasoft-dark font-extrabold text-sm shadow-lime-glow transition-all transform hover:-translate-y-0.5">
+            Solicitar Plan Pro + Fidelización
+          </button>
+        </div>
+
+      <!-- PLAN 3: E-COMMERCE / TIENDA VIRTUAL COMPLETA -->
+        <div class="min-w-[88%] snap-start md:min-w-0 bg-gradient-to-b from-krimasoft-card to-[#221531] border border-purple-400/30 hover:border-krimasoft-lime/50 rounded-3xl p-5 sm:p-6 lg:p-8 flex flex-col justify-between transition-all relative">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/30 text-xs font-bold uppercase tracking-wider">Nivel 03 • Full E-Commerce</span>
+              <span class="text-xs font-semibold text-krimasoft-lime">Llave en mano</span>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl lg:text-3xl text-white">Tienda Virtual Completa</h3>
+            <p class="text-sm text-krimasoft-muted mt-2">
+              Ecosistema digital integral con sitio web corporativo, catálogo, fidelización y cobros en línea automáticos.
+            </p>
+
+            <div class="my-6 pb-6 border-b border-white/10">
+              <div class="flex flex-wrap items-baseline gap-x-2">
+                <span class="text-xs font-semibold text-krimasoft-muted uppercase">Desde</span>
+                <span class="font-display font-extrabold text-xl md:text-2xl xl:text-3xl text-white">$1.500.000</span>
+                <span class="text-xs font-bold text-krimasoft-muted">COP</span>
+              </div>
+              <p class="text-xs text-krimasoft-lime font-semibold mt-1.5">✓ Desarrollo de pago único • Inversión escalable</p>
+            </div>
+
+            <ul class="space-y-3 text-sm text-gray-200 mb-8">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-krimasoft-lime shrink-0 mt-1"></i>
+                <span><strong>Todo lo incluido en el Plan Pro</strong> (catálogo completo, carrito WhatsApp y base de fidelización).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="globe" class="w-4 h-4 text-krimasoft-lime shrink-0 mt-1"></i>
+                <span><strong>Página Web Corporativa:</strong> secciones de marca, nosotros, políticas, envíos y preguntas frecuentes.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="credit-card" class="w-4 h-4 text-krimasoft-lime shrink-0 mt-1"></i>
+                <span><strong>Pasarela de Pagos integrada:</strong> cobra con alguno de eestos medios de pago: Tarjeta, PSE, Nequi y Daviplata (Wompi, Mercado Pago o ePayco).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="database" class="w-4 h-4 text-krimasoft-lime shrink-0 mt-1"></i>
+                <span><strong>CRM ligero y control de pedidos:</strong> seguimiento de estados de pago, envíos y clientes recurrentes.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="rocket" class="w-4 h-4 text-krimasoft-lime shrink-0 mt-1"></i>
+                <span><strong>Dominio propio y despliegue profesional</strong> listo para escalar pauta en Meta y Google Ads.</span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="selectPlanAndScroll('Plan E-Commerce: Tienda Virtual Completa (Desde $1.150.000 COP)')" class="w-full py-3.5 px-5 rounded-2xl bg-white text-krimasoft-dark hover:bg-krimasoft-lime font-extrabold text-sm transition-all shadow-md">
+            Cotizar Tienda Virtual Completa
+          </button>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PORTAFOLIO INTEGRAL DE SOLUCIONES KRIMASOFT ==================== -->
+  <section id="soluciones-medida" class="py-10 sm:py-16 lg:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-3">
+        <span class="inline-block px-3.5 py-1.5 rounded-full bg-white/10 text-krimasoft-lime font-bold text-xs uppercase tracking-wider">
+          Más allá del catálogo web
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">
+          Soluciones a la medida para <span class="text-krimasoft-lime">ordenar toda tu operación</span>
+        </h2>
+        <p class="text-krimasoft-muted text-sm sm:text-base">
+          En <strong class="text-white">Krimasoft</strong> ayudamos a comercios, distribuidoras y pymes a dejar atrás el cuaderno, las hojas sueltas y el desorden interno con herramientas prácticas y fáciles de usar para tu equipo.
+        </p>
+      </div>
+
+      <div class="lg:hidden flex items-center justify-between gap-3 mb-3">
+        <p class="text-xs text-krimasoft-muted">Desliza para explorar las soluciones a medida</p>
+        <button id="solutions-autoplay-toggle" type="button" aria-controls="solutions-carousel" aria-label="Pausar avance automático de las soluciones" aria-pressed="false" class="md:hidden shrink-0 text-xs font-semibold text-krimasoft-lime underline underline-offset-2">
+          Pausar
+        </button>
+      </div>
+      <div id="solutions-carousel" class="mobile-rail flex lg:grid lg:grid-cols-3 gap-4 sm:gap-8 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-3 lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible" role="region" aria-label="Soluciones a medida; desliza para recorrer" tabindex="0">
+        
+        <!-- Servicio Integral 1: Aplicaciones Web y Sistemas a Medida -->
+        <div class="min-w-[88%] snap-start lg:min-w-0 bg-krimasoft-card border border-white/10 rounded-3xl p-5 sm:p-8 flex flex-col justify-between hover:border-krimasoft-lime/40 transition-all">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-krimasoft-dark border border-krimasoft-lime/30 text-krimasoft-lime flex items-center justify-center mb-6">
+              <i data-lucide="layout-dashboard" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-white mb-3">
+              Aplicaciones Web y Sistemas a Medida
+            </h3>
+            <p class="text-sm text-krimasoft-muted leading-relaxed mb-6">
+              Si tu empresa ya no cabe en un Excel, diseñamos sistemas limpios y rápidos adaptados exactamente a la forma en que trabaja tu negocio (sin botones contables innecesarios).
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-200 mb-6">
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-krimasoft-lime"></span>
+                Control de inventarios, entradas y salidas en tiempo real
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-krimasoft-lime"></span>
+                Puntos de venta (POS) ágiles y manejo multi-sucursal
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-krimasoft-lime"></span>
+                Reportes diarios automáticos desde tu celular
+              </li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectPlanAndScroll('Sistema Web / Inventario a Medida')" class="inline-flex items-center gap-2 text-krimasoft-lime font-bold text-sm hover:underline">
+            <span>Consultar desarrollo a medida</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Servicio Integral 2: Automatización de Procesos y Google Workspace -->
+        <div class="min-w-[88%] snap-start lg:min-w-0 bg-krimasoft-card border border-white/10 rounded-3xl p-5 sm:p-8 flex flex-col justify-between hover:border-krimasoft-lime/40 transition-all">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-krimasoft-dark border border-krimasoft-lime/30 text-krimasoft-lime flex items-center justify-center mb-6">
+              <i data-lucide="workflow" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-white mb-3">
+              Automatización y Google Workspace
+            </h3>
+            <p class="text-sm text-krimasoft-muted leading-relaxed mb-6">
+              Eliminamos las horas perdidas copiando y pegando datos entre archivos. Conectamos tus hojas de cálculo, formularios y notificaciones para que la información fluya sola.
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-200 mb-6">
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-krimasoft-lime"></span>
+                Automatización de reportes y consolidación de datos
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-krimasoft-lime"></span>
+                Alertas automáticas de stock bajo o mercancía quieta
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-krimasoft-lime"></span>
+                Herramientas ligeras sobre tu propio Google Drive
+              </li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectPlanAndScroll('Automatización de Procesos')" class="inline-flex items-center gap-2 text-krimasoft-lime font-bold text-sm hover:underline">
+            <span>Automatizar tareas manuales</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Servicio Integral 3: Consultoría y Diagnóstico Operativo -->
+        <div class="min-w-[88%] snap-start lg:min-w-0 bg-krimasoft-card border border-white/10 rounded-3xl p-5 sm:p-8 flex flex-col justify-between hover:border-krimasoft-lime/40 transition-all">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-krimasoft-dark border border-krimasoft-lime/30 text-krimasoft-lime flex items-center justify-center mb-6">
+              <i data-lucide="compass" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-white mb-3">
+              Consultoría y Diagnóstico Operativo
+            </h3>
+            <p class="text-sm text-krimasoft-muted leading-relaxed mb-6">
+              Que tu negocio no dependa solo de tu memoria. Analizamos tus flujos de ventas y bodega para detectar cuellos de botella y estructurar procesos claros para todo tu equipo.
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-200 mb-6">
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-krimasoft-lime"></span>
+                Mapeo de procesos reales sin tecnicismos
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-krimasoft-lime"></span>
+                Detección de fugas de tiempo y capital atrapado
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-krimasoft-lime"></span>
+                Plan de acción práctico con herramientas simples
+              </li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectPlanAndScroll('Consultoría y Diagnóstico Operativo')" class="inline-flex items-center gap-2 text-krimasoft-lime font-bold text-sm hover:underline">
+            <span>Agendar diagnóstico operativo</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROCESO EN 3 PASOS ==================== -->
+  <section id="como-funciona" class="py-10 sm:py-16 lg:py-20 bg-[#140C1D] border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-14 space-y-3">
+        <span class="text-krimasoft-lime font-bold text-xs uppercase tracking-widest">Sin Enredos Técnicos</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">
+          Tu catálogo funcionando en <span class="text-krimasoft-lime">3 pasos simples</span>
+        </h2>
+      </div>
+
+      <div class="md:hidden flex items-center justify-between gap-3 mb-3">
+        <p class="text-xs text-krimasoft-muted">Desliza para recorrer los pasos</p>
+        <button id="steps-autoplay-toggle" type="button" aria-controls="steps-carousel" aria-label="Pausar avance automático de los pasos" aria-pressed="false" class="shrink-0 text-xs font-semibold text-krimasoft-lime underline underline-offset-2">
+          Pausar
+        </button>
+      </div>
+      <div id="steps-carousel" class="mobile-rail flex md:grid md:grid-cols-3 gap-3 md:gap-8 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-3 md:mx-0 md:px-0 md:pb-0 md:overflow-visible" role="region" aria-label="Pasos para poner en marcha tu catálogo; desliza para recorrer" tabindex="0">
+        <!-- Paso 1 -->
+        <div class="min-w-[88%] snap-start md:min-w-0 relative p-5 sm:p-7 bg-krimasoft-card/70 border border-white/10 rounded-3xl">
+          <span class="font-display font-extrabold text-4xl sm:text-5xl text-krimasoft-lime/50 block mb-2 sm:mb-4">01</span>
+          <h3 class="font-display font-bold text-xl text-white mb-2">Nos compartes tu marca</h3>
+          <p class="text-sm text-krimasoft-muted leading-relaxed">
+            Nos envías tu logo, los colores de tu tienda, tu número de WhatsApp y la lista inicial de tus productos con sus precios y fotos.
+          </p>
+        </div>
+
+        <!-- Paso 2 -->
+        <div class="min-w-[88%] snap-start md:min-w-0 relative p-5 sm:p-7 bg-krimasoft-card/70 border border-white/10 rounded-3xl">
+          <span class="font-display font-extrabold text-4xl sm:text-5xl text-krimasoft-lime/50 block mb-2 sm:mb-4">02</span>
+          <h3 class="font-display font-bold text-xl text-white mb-2">Montamos todo en tu Drive</h3>
+          <p class="text-sm text-krimasoft-muted leading-relaxed">
+            Configuramos tu catálogo personalizado directamente en tu propia cuenta de Google Drive, probamos el carrito a WhatsApp y cargamos tus referencias.
+          </p>
+        </div>
+
+        <!-- Paso 3 -->
+        <div class="min-w-[88%] snap-start md:min-w-0 relative p-5 sm:p-7 bg-krimasoft-card/70 border border-white/10 rounded-3xl">
+          <span class="font-display font-extrabold text-4xl sm:text-5xl text-krimasoft-lime/50 block mb-2 sm:mb-4">03</span>
+          <h3 class="font-display font-bold text-xl text-white mb-2">Compartes tu enlace y vendes</h3>
+          <p class="text-sm text-krimasoft-muted leading-relaxed">
+            Recibes tu enlace listo para poner en tu perfil de Instagram, TikTok y WhatsApp, junto con un video corto para que actualices precios cuando quieras.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN DE CONTACTO / CIERRE ==================== -->
+  <section id="contacto" class="py-10 sm:py-16 lg:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none"></div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="bg-krimasoft-card border border-krimasoft-lime/30 rounded-[1.7rem] sm:rounded-[2.2rem] p-5 sm:p-10 lg:p-12 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          
+          <!-- Texto de Cierre -->
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-krimasoft-lime/15 text-krimasoft-lime text-xs font-bold uppercase">
+              Hablemos hoy mismo
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+              ¿Listo para profesionalizar tus ventas y ordenar tu negocio?
+            </h2>
+            <p class="text-krimasoft-muted text-sm sm:text-base leading-relaxed">
+              Cuéntanos qué tipo de tienda o empresa tienes y te enviamos un enlace de prueba o agendamos una charla corta sin compromiso.
+            </p>
+
+            <div class="space-y-3 pt-2 text-sm">
+              <div class="flex items-center gap-3 text-white">
+                <div class="w-8 h-8 rounded-lg bg-krimasoft-lime/15 text-krimasoft-lime flex items-center justify-center">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <span>Respuesta rápida y directa sin bots</span>
+              </div>
+              <div class="flex items-center gap-3 text-white">
+                <div class="w-8 h-8 rounded-lg bg-krimasoft-lime/15 text-krimasoft-lime flex items-center justify-center">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <span>Modelo de pago único y propiedad total</span>
+              </div>
+              <div class="flex items-center gap-3 text-white">
+                <div class="w-8 h-8 rounded-lg bg-krimasoft-lime/15 text-krimasoft-lime flex items-center justify-center">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <span>Atención para comercios y pymes en toda Latinoamérica</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario Rápido hacia WhatsApp -->
+          <div class="lg:col-span-6 bg-krimasoft-dark/90 border border-white/10 rounded-3xl p-4 sm:p-7">
+            <form id="contact-form" class="space-y-4">
+              <div>
+                <label for="lead-name" class="block text-xs font-bold uppercase tracking-wider text-krimasoft-muted mb-1.5">Tu Nombre</label>
+                <input type="text" id="lead-name" required placeholder="Ej. Carlos Mendoza" class="w-full px-4 py-3 rounded-xl bg-krimasoft-card border border-white/15 text-white placeholder-white/40 text-sm focus:outline-none focus:border-krimasoft-lime transition-colors" />
+              </div>
+
+              <div>
+                <label for="lead-business" class="block text-xs font-bold uppercase tracking-wider text-krimasoft-muted mb-1.5">Nombre o Tipo de Negocio</label>
+                <input type="text" id="lead-business" required placeholder="Ej. Tienda de calzado / Distribuidora" class="w-full px-4 py-3 rounded-xl bg-krimasoft-card border border-white/15 text-white placeholder-white/40 text-sm focus:outline-none focus:border-krimasoft-lime transition-colors" />
+              </div>
+
+              <div>
+                <label for="lead-service" class="block text-xs font-bold uppercase tracking-wider text-krimasoft-muted mb-1.5">¿Qué solución te interesa?</label>
+                <select id="lead-service" class="w-full px-4 py-3 rounded-xl bg-krimasoft-card border border-white/15 text-white text-sm focus:outline-none focus:border-krimasoft-lime transition-colors">
+                  <option value="Plan Base: Catálogo Express">Catálogo Web Express (Pago Único)</option>
+                  <option value="Plan Pro: Catálogo + Fidelización">Catálogo Web Pro + Base de Clientes</option>
+                  <option value="Sistema Web / Inventario a Medida">Sistema Web / Control de Inventario a Medida</option>
+                  <option value="Automatización de Procesos">Automatización y Google Workspace</option>
+                  <option value="Consultoría y Diagnóstico Operativo">Consultoría y Diagnóstico Operativo</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="lead-notes" class="block text-xs font-bold uppercase tracking-wider text-krimasoft-muted mb-1.5">Mensaje breve (Opcional)</label>
+                <textarea id="lead-notes" rows="2" placeholder="Cuéntanos cuántos productos manejas o qué proceso quieres ordenar..." class="w-full px-4 py-3 rounded-xl bg-krimasoft-card border border-white/15 text-white placeholder-white/40 text-sm focus:outline-none focus:border-krimasoft-lime transition-colors"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-krimasoft-lime hover:bg-krimasoft-limeHover text-krimasoft-dark font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lime-glow transition-all transform hover:-translate-y-0.5">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span>Enviar Consulta por WhatsApp</span>
+              </button>
+
+              <!-- Caja de retroalimentación visual (sin usar alert()) -->
+              <div id="form-feedback" class="hidden rounded-xl p-3 bg-green-500/15 border border-green-400/30 text-green-300 text-xs text-center">
+                ¡Mensaje preparado! Se abrió una ventana hacia WhatsApp con tus datos listos para enviar.
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#110A19] border-t border-white/10 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        
+        <!-- Logo e Isotipo en Footer -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-krimasoft-card border border-krimasoft-lime/30 flex items-center justify-center">
+            <img src="krimasoft-isotipo-transparente%20(1).svg" alt="Isotipo Krimasoft" class="w-5 h-5" />
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-lg text-white">Krima<span class="text-krimasoft-lime">soft</span></span>
+            <p class="text-xs text-krimasoft-muted">Consultoría y Software a Medida • Orden operativo sin enredos</p>
+          </div>
+        </div>
+
+        <!-- Enlaces rápidos -->
+        <div class="flex flex-wrap justify-center gap-6 text-xs text-krimasoft-muted">
+          <a href="#catalogo-estrella" class="hover:text-krimasoft-lime transition-colors">Catálogos Web</a>
+          <a href="#vitrina-rubros" class="hover:text-krimasoft-lime transition-colors">Demos por Rubro</a>
+          <a href="#planes" class="hover:text-krimasoft-lime transition-colors">Planes</a>
+          <a href="#soluciones-medida" class="hover:text-krimasoft-lime transition-colors">Software a Medida</a>
+        </div>
+
+        <!-- Copyright -->
+        <p class="text-xs text-krimasoft-muted text-center md:text-right">
+          © <span id="current-year"></span> Krimasoft. Todos los derechos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVO ==================== -->
+  <script>
+    // Inicializar iconos de Lucide
+    lucide.createIcons();
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Menú móvil toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Carruseles móviles con pausa accesible e interacción manual
+    function setupMobileAutoplayCarousel(carouselId, toggleId, itemName) {
+      const carousel = document.getElementById(carouselId);
+      const cards = Array.from(carousel.children);
+      const toggle = document.getElementById(toggleId);
+      const mobileViewport = window.matchMedia('(max-width: 767px)');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let isVisible = false;
+      let manuallyPaused = false;
+      let interactionPaused = false;
+      let interactionResumeTimer;
+
+      if (reducedMotion.matches) {
+        toggle.hidden = true;
+      }
+
+      new IntersectionObserver(([entry]) => {
+        isVisible = entry.isIntersecting;
+      }).observe(carousel);
+
+      function advanceCarousel() {
+        if (!mobileViewport.matches || reducedMotion.matches || !isVisible ||
+            document.hidden || manuallyPaused || interactionPaused) {
+          return;
+        }
+
+        const cardStep = cards[0].getBoundingClientRect().width +
+          (parseFloat(getComputedStyle(carousel).columnGap) || 0);
+        const currentIndex = Math.min(
+          cards.length - 1,
+          Math.round(carousel.scrollLeft / cardStep)
+        );
+        const nextIndex = (currentIndex + 1) % cards.length;
+        const nextPosition = nextIndex === 0
+          ? 0
+          : cards[nextIndex].offsetLeft - cards[0].offsetLeft;
+
+        carousel.scrollTo({ left: nextPosition, behavior: 'smooth' });
+      }
+
+      function pauseForInteraction() {
+        interactionPaused = true;
+        clearTimeout(interactionResumeTimer);
+      }
+
+      function resumeAfterInteraction() {
+        clearTimeout(interactionResumeTimer);
+        interactionResumeTimer = setTimeout(() => {
+          interactionPaused = false;
+        }, 5000);
+      }
+
+      toggle.addEventListener('click', () => {
+        manuallyPaused = !manuallyPaused;
+        toggle.textContent = manuallyPaused ? 'Reanudar' : 'Pausar';
+        toggle.setAttribute('aria-pressed', String(manuallyPaused));
+        toggle.setAttribute(
+          'aria-label',
+          `${manuallyPaused ? 'Reanudar' : 'Pausar'} avance automático de ${itemName}`
+        );
+      });
+
+      carousel.addEventListener('touchstart', pauseForInteraction, { passive: true });
+      carousel.addEventListener('touchend', resumeAfterInteraction, { passive: true });
+      carousel.addEventListener('touchcancel', resumeAfterInteraction, { passive: true });
+      carousel.addEventListener('focusin', pauseForInteraction);
+      carousel.addEventListener('focusout', event => {
+        if (!carousel.contains(event.relatedTarget)) {
+          resumeAfterInteraction();
+        }
+      });
+
+      setInterval(advanceCarousel, 3000);
+    }
+
+    setupMobileAutoplayCarousel('benefits-carousel', 'benefits-autoplay-toggle', 'los beneficios');
+    setupMobileAutoplayCarousel('plans-carousel', 'plans-autoplay-toggle', 'los planes');
+    setupMobileAutoplayCarousel('solutions-carousel', 'solutions-autoplay-toggle', 'las soluciones a medida');
+    setupMobileAutoplayCarousel('steps-carousel', 'steps-autoplay-toggle', 'los pasos');
+
+    // ==================== DATOS DE LA VITRINA INTERACTIVA POR RUBRO ====================
+    const rubrosData = {
+      calzado: {
+        badge: 'Ejemplo Real • Sector Calzado',
+        title: 'Tienda de Calzado y Tenis',
+        description: 'Ideal para zapaterías y distribuidores de tenis. Tus clientes ven fotos nítidas de cada referencia, verifican tallas disponibles al instante y evitan preguntar "precio y talla" por cada foto.',
+        storeName: 'StrideLab Calzado',
+        tagline: 'Envíos nacionales • Pago contraentrega',
+        logoLetter: 'S',
+        primaryColor: '#111827',
+        accentColor: '#F97316',
+        url: 'catalogo.stridelab.co',
+        searchPlaceholder: 'Buscar tenis, botas, tallas...',
+        categories: ['Todos', 'Running', 'Urbanos', 'Botas', 'Ofertas'],
+        products: [
+          {
+            id: 'cal-1',
+            name: 'Tenis Air Pulse Rojo',
+            meta: 'Tallas: 38, 40, 41',
+            price: 155000,
+            img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/111827/F97316?text=Tenis+Air'
+          },
+          {
+            id: 'cal-2',
+            name: 'Sneaker Blanco Minimal',
+            meta: 'Tallas: 36, 37, 39',
+            price: 130000,
+            img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/111827/F97316?text=Sneaker+Blanco'
+          },
+          {
+            id: 'cal-3',
+            name: 'Bota Urbana Cuero',
+            meta: 'Tallas: 40, 41, 42',
+            price: 185000,
+            img: 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/111827/F97316?text=Bota+Cuero'
+          },
+          {
+            id: 'cal-4',
+            name: 'Runner Sport Pro',
+            meta: 'Tallas: 39, 40, 42',
+            price: 142000,
+            img: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/111827/F97316?text=Runner+Sport'
+          }
+        ]
+      },
+      ropa: {
+        badge: 'Ejemplo Real • Ropa y Moda',
+        title: 'Boutique de Ropa y Moda',
+        description: 'Perfecto para marcas de ropa femenina, masculina o infantil. Muestra colecciones completas, colores y tallas en stock sin saturar tu galería de WhatsApp.',
+        storeName: 'Aura Moda & Estilo',
+        tagline: 'Nueva Colección • Cambios garantizados',
+        logoLetter: 'A',
+        primaryColor: '#4A1D35',
+        accentColor: '#EC4899',
+        url: 'catalogo.auramoda.co',
+        searchPlaceholder: 'Buscar vestidos, blusas, jeans...',
+        categories: ['Todo', 'Blusas', 'Conjuntos', 'Jeans', 'Nuevo'],
+        products: [
+          {
+            id: 'rop-1',
+            name: 'Chaqueta Denim Clásica',
+            meta: 'Tallas: S, M, L',
+            price: 118000,
+            img: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/4A1D35/EC4899?text=Chaqueta+Denim'
+          },
+          {
+            id: 'rop-2',
+            name: 'Conjunto Lino Verano',
+            meta: 'Tallas: S, M',
+            price: 96000,
+            img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/4A1D35/EC4899?text=Conjunto+Lino'
+          },
+          {
+            id: 'rop-3',
+            name: 'Camiseta Oversize Algodón',
+            meta: 'Tallas: M, L, XL',
+            price: 58000,
+            img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/4A1D35/EC4899?text=Camiseta'
+          },
+          {
+            id: 'rop-4',
+            name: 'Blazer Ejecutivo Beige',
+            meta: 'Tallas: S, M, L',
+            price: 145000,
+            img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/4A1D35/EC4899?text=Blazer'
+          }
+        ]
+      },
+      perfumeria: {
+        badge: 'Ejemplo Real • Perfumería y Cosmética',
+        title: 'Perfumería y Cuidado Personal',
+        description: 'Ideal para tiendas de perfumería árabe, réplicas AAA, originales o cosmética. Clasifica por notas olfativas, género y presentación (50ml, 100ml) con precios al día.',
+        storeName: 'Élan Esencias',
+        tagline: 'Fragancias Originales y Árabes',
+        logoLetter: 'É',
+        primaryColor: '#1E1B18',
+        accentColor: '#D97706',
+        url: 'catalogo.elanesencias.co',
+        searchPlaceholder: 'Buscar lociones, splash, kits...',
+        categories: ['Todas', 'Hombre', 'Mujer', 'Árabes', 'Kits'],
+        products: [
+          {
+            id: 'per-1',
+            name: 'Oud Royal Gold 100ml',
+            meta: 'Amaderado • Disponible',
+            price: 165000,
+            img: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/1E1B18/D97706?text=Oud+Royal'
+          },
+          {
+            id: 'per-2',
+            name: 'Rose Velours Eau Parfum',
+            meta: 'Floral Dulce • 100ml',
+            price: 138000,
+            img: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/1E1B18/D97706?text=Rose+Velours'
+          },
+          {
+            id: 'per-3',
+            name: 'Sérum Facial Vitamina C',
+            meta: '30ml • Entrega inmediata',
+            price: 62000,
+            img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/1E1B18/D97706?text=Serum+Facial'
+          },
+          {
+            id: 'per-4',
+            name: 'Set Regalo Miniaturas',
+            meta: '4x 25ml • Edición Especial',
+            price: 115000,
+            img: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/1E1B18/D97706?text=Set+Regalo'
+          }
+        ]
+      },
+      accesorios: {
+        badge: 'Ejemplo Real • Accesorios y Relojería',
+        title: 'Accesorios, Bolsos y Joyería',
+        description: 'Resalta los detalles de tus piezas con fotos limpias y precios claros. Tus compradores arman combinaciones de relojes, gafas o bolsos en un solo pedido.',
+        storeName: 'Kora Accesorios',
+        tagline: 'Acero inoxidable • Garantía 6 meses',
+        logoLetter: 'K',
+        primaryColor: '#0F292E',
+        accentColor: '#14B8A6',
+        url: 'catalogo.koraaccesorios.co',
+        searchPlaceholder: 'Buscar relojes, bolsos, gafas...',
+        categories: ['Todo', 'Relojes', 'Bolsos', 'Gafas', 'Cadenas'],
+        products: [
+          {
+            id: 'acc-1',
+            name: 'Reloj Cronógrafo Acero',
+            meta: 'Resistente al agua',
+            price: 175000,
+            img: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/0F292E/14B8A6?text=Reloj+Acero'
+          },
+          {
+            id: 'acc-2',
+            name: 'Bolso Crossbody Cuero',
+            meta: 'Color Tierra • En stock',
+            price: 112000,
+            img: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/0F292E/14B8A6?text=Bolso'
+          },
+          {
+            id: 'acc-3',
+            name: 'Gafas de Sol Polarizadas',
+            meta: 'Protección UV400',
+            price: 78000,
+            img: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/0F292E/14B8A6?text=Gafas+UV'
+          },
+          {
+            id: 'acc-4',
+            name: 'Set Cadenas Oro Laminado',
+            meta: 'No se oscurece',
+            price: 68000,
+            img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/0F292E/14B8A6?text=Joyeria'
+          }
+        ]
+      },
+      comida: {
+        badge: 'Ejemplo Real • Comida y Distribuidoras',
+        title: 'Comida Rápida, Café o Distribuidora',
+        description: 'Elimina las notas de voz confusas en hora pico. Tus clientes eligen combos, bebidas o productos por caja y te llega la orden sumada y sin errores al WhatsApp.',
+        storeName: 'Brasa & Corte Gourmet',
+        tagline: 'Domicilios en 35 min • Pide sin fila',
+        logoLetter: 'B',
+        primaryColor: '#291512',
+        accentColor: '#EF4444',
+        url: 'menu.brasaycorte.co',
+        searchPlaceholder: 'Buscar hamburguesas, combos...',
+        categories: ['Menú', 'Combos', 'Bebidas', 'Postres'],
+        products: [
+          {
+            id: 'com-1',
+            name: 'Burger Doble Artesanal',
+            meta: 'Incluye papas rústicas',
+            price: 28000,
+            img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/291512/EF4444?text=Burger+Doble'
+          },
+          {
+            id: 'com-2',
+            name: 'Pizza Napolitana Mediana',
+            meta: '8 porciones • Horno leña',
+            price: 36000,
+            img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/291512/EF4444?text=Pizza'
+          },
+          {
+            id: 'com-3',
+            name: 'Café Origen 500g Molido',
+            meta: 'Tostión media • Exportación',
+            price: 32000,
+            img: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/291512/EF4444?text=Cafe+Origen'
+          },
+          {
+            id: 'com-4',
+            name: 'Combo Familiar x4',
+            meta: '4 Burgers + Papas + Gaseosa',
+            price: 89000,
+            img: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=400&q=80',
+            fallback: 'https://placehold.co/400x300/291512/EF4444?text=Combo+x4'
+          }
+        ]
+      }
+    };
+
+    // Estado actual de la vitrina interactiva
+    let currentRubroKey = 'calzado';
+    let demoCart = {}; // { productId: { product, qty } }
+
+    // Formatear pesos colombianos
+    function formatCOP(value) {
+      return '$' + value.toLocaleString('es-CO');
+    }
+
+    // Renderizar el rubro seleccionado
+    function renderRubro(rubroKey) {
+      currentRubroKey = rubroKey;
+      const data = rubrosData[rubroKey];
+
+      // Pre-cargar 1 producto inicial de ejemplo si el carrito está vacío para que el usuario vea el mensaje armado desde el primer instante
+      demoCart = {};
+      const firstProd = data.products[0];
+      demoCart[firstProd.id] = { product: firstProd, qty: 1 };
+
+      // Actualizar botones de pestañas
+      document.getElementById('rubro-select').value = rubroKey;
+      document.querySelectorAll('.rubro-tab').forEach(btn => {
+        if (btn.dataset.rubro === rubroKey) {
+          btn.className = 'rubro-tab active flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm transition-all bg-krimasoft-lime text-krimasoft-dark shadow-lime-glow';
+        } else {
+          btn.className = 'rubro-tab flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm transition-all bg-krimasoft-card text-white hover:bg-krimasoft-cardHover border border-white/10';
+        }
+      });
+
+      // Actualizar encabezado del celular
+      const headerEl = document.getElementById('demo-store-header');
+      headerEl.style.backgroundColor = data.primaryColor;
+      
+      const logoEl = document.getElementById('demo-store-logo');
+      logoEl.style.backgroundColor = data.accentColor;
+      logoEl.textContent = data.logoLetter;
+
+      document.getElementById('demo-store-name').textContent = data.storeName;
+      document.getElementById('demo-store-tagline').textContent = data.tagline;
+      document.getElementById('demo-search-placeholder').textContent = data.searchPlaceholder;
+
+      // Actualizar categorías
+      const catsContainer = document.getElementById('demo-categories');
+      catsContainer.innerHTML = data.categories.map((cat, idx) => `
+        <span class="px-2.5 py-1 rounded-full whitespace-nowrap ${idx === 0 ? 'text-white font-bold' : 'bg-white text-gray-600 border border-gray-200'}"
+              style="${idx === 0 ? `background-color: ${data.accentColor};` : ''}">
+          ${cat}
+        </span>
+      `).join('');
+
+      // Actualizar cuadrícula de productos en el celular
+      const grid = document.getElementById('demo-products-grid');
+      grid.innerHTML = data.products.map(prod => `
+        <div class="bg-white rounded-xl border border-gray-200/90 overflow-hidden shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="h-24 w-full bg-gray-100 overflow-hidden relative">
+              <img src="${prod.img}" alt="${prod.name}" class="w-full h-full object-cover" onerror="this.src='${prod.fallback}'">
+              <span class="absolute top-1.5 right-1.5 bg-black/70 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">Stock ✓</span>
+            </div>
+            <div class="p-2">
+              <h4 class="font-bold text-[11px] text-gray-900 leading-tight line-clamp-1">${prod.name}</h4>
+              <p class="text-[9px] text-gray-500 mt-0.5">${prod.meta}</p>
+            </div>
+          </div>
+          <div class="px-2 pb-2 pt-1 flex items-center justify-between gap-1">
+            <span class="font-extrabold text-[11px] text-gray-900">${formatCOP(prod.price)}</span>
+            <button type="button" onclick="addProductToDemoCart('${prod.id}')"
+              class="px-2 py-1 rounded-lg text-[10px] font-bold text-white transition-transform active:scale-90 shadow-sm"
+              style="background-color: ${data.accentColor};">
+              + Agregar
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      // Actualizar ficha derecha y vista mini de escritorio
+      document.getElementById('rubro-badge').textContent = data.badge;
+      document.getElementById('rubro-title').textContent = data.title;
+      document.getElementById('rubro-desc').textContent = data.description;
+      document.getElementById('swatch-1').style.backgroundColor = data.primaryColor;
+      document.getElementById('swatch-2').style.backgroundColor = data.accentColor;
+      document.getElementById('demo-url-bar').textContent = data.url;
+
+      const desktopMini = document.getElementById('desktop-mini-preview');
+      desktopMini.innerHTML = data.products.slice(0, 3).map(prod => `
+        <div class="bg-white/5 border border-white/10 rounded-xl p-2.5 flex flex-col gap-2">
+          <img src="${prod.img}" alt="${prod.name}" class="w-full h-20 object-cover rounded-lg" onerror="this.src='${prod.fallback}'">
+          <div>
+            <p class="text-[11px] font-bold text-white truncate">${prod.name}</p>
+            <div class="flex items-center justify-between mt-1">
+              <span class="text-[11px] font-extrabold text-krimasoft-lime">${formatCOP(prod.price)}</span>
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/10 text-gray-300">Ver</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      updateDemoCartUI();
+    }
+
+    // Agregar producto al carrito de simulación
+    window.addProductToDemoCart = function(productId) {
+      const data = rubrosData[currentRubroKey];
+      const product = data.products.find(p => p.id === productId);
+      if (!product) return;
+
+      if (demoCart[productId]) {
+        demoCart[productId].qty += 1;
+      } else {
+        demoCart[productId] = { product, qty: 1 };
+      }
+      updateDemoCartUI();
+    };
+
+    // Actualizar totales y mensaje en vivo de WhatsApp
+    function updateDemoCartUI() {
+      const data = rubrosData[currentRubroKey];
+      const items = Object.values(demoCart);
+      
+      let totalQty = 0;
+      let totalAmount = 0;
+      let lines = [];
+
+      items.forEach(item => {
+        totalQty += item.qty;
+        const subtotal = item.qty * item.product.price;
+        totalAmount += subtotal;
+        lines.push(`▪ ${item.qty}x ${item.product.name} — ${formatCOP(subtotal)}`);
+      });
+
+      document.getElementById('cart-count').textContent = totalQty;
+      document.getElementById('cart-total').textContent = formatCOP(totalAmount);
+
+      const previewBox = document.getElementById('whatsapp-live-preview');
+      if (items.length === 0) {
+        previewBox.textContent = `👋 ¡Hola ${data.storeName}!\n\n(Agrega productos haciendo clic en "+ Agregar" dentro del celular de la izquierda para ver cómo se arma automáticamente el pedido de tu cliente...)`;
+      } else {
+        previewBox.textContent = `👋 ¡Hola *${data.storeName}*! Quiero realizar el siguiente pedido desde su catálogo web:\n\n${lines.join('\n')}\n\n💰 *TOTAL A PAGAR: ${formatCOP(totalAmount)} COP*\n📍 *Método:* Domicilio / Contraentrega\n\n¿Me confirman disponibilidad para cerrar el pedido?`;
+      }
+    }
+
+    // Eventos de pestañas de rubros
+    document.querySelectorAll('.rubro-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        renderRubro(btn.dataset.rubro);
+      });
+    });
+    document.getElementById('rubro-select').addEventListener('change', event => {
+      renderRubro(event.target.value);
+    });
+
+    // Botón vaciar carrito demo
+    document.getElementById('btn-clear-cart').addEventListener('click', () => {
+      demoCart = {};
+      updateDemoCartUI();
+    });
+
+    // Botón resaltar mensaje de WhatsApp dentro del celular
+    document.getElementById('btn-simulate-send').addEventListener('click', () => {
+      const previewBox = document.getElementById('whatsapp-live-preview');
+      previewBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      previewBox.classList.add('ring-2', 'ring-krimasoft-lime');
+      setTimeout(() => previewBox.classList.remove('ring-2', 'ring-krimasoft-lime'), 1400);
+    });
+
+    // Seleccionar plan desde tarjetas de precios/servicios y bajar al formulario
+    window.selectPlanAndScroll = function(serviceName) {
+      const selectEl = document.getElementById('lead-service');
+      for (let i = 0; i < selectEl.options.length; i++) {
+        if (selectEl.options[i].value === serviceName) {
+          selectEl.selectedIndex = i;
+          break;
+        }
+      }
+      document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('lead-name').focus(), 600);
+    };
+
+    // Manejo de formulario de contacto hacia WhatsApp
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('lead-name').value.trim();
+      const business = document.getElementById('lead-business').value.trim();
+      const service = document.getElementById('lead-service').value;
+      const notes = document.getElementById('lead-notes').value.trim();
+
+      const message = `Hola *Krimasoft*, mi nombre es *${name}*.\nTengo un negocio de: *${business}*.\nMe interesa cotizar / ver una demo de: *${service}*.\n${notes ? `Detalles adicionales: ${notes}` : ''}`;
+      
+      // Número de WhatsApp configurable (reemplaza 573000000000 por tu número real de Krimasoft)
+      const whatsappNumber = '573000000000';
+      const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+      const feedback = document.getElementById('form-feedback');
+      feedback.classList.remove('hidden');
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    // Inicializar la vitrina con Calzado por defecto
+    renderRubro('calzado');
+  </script>
+</body>
+</html>
